@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Новое обращение · HelpDesk Lite{% endblock %}
+{% block crumb %}Новое обращение{% endblock %}
+{% block content %}
+<section class="page-heading"><div><div class="eyebrow">TICKET MANAGEMENT</div><h1>Новое обращение</h1><p>Заполните данные пользователя и суть запроса.</p></div><a class="button button-light" href="/">← Назад к списку</a></section>
+<section class="form-panel panel">
+  <form action="/tickets" method="post" class="ticket-form">
+    <div class="form-section-title"><span>01</span><div><b>Данные пользователя</b><small>Контактная информация отправителя</small></div></div>
+    <div class="form-grid">
+      <label class="field"><span>Имя пользователя</span><input name="name" minlength="2" maxlength="100" placeholder="Например, Алексей Смирнов" required></label>
+      <label class="field"><span>Email</span><input name="email" type="email" placeholder="name@example.com" required></label>
+    </div>
+    <div class="form-divider"></div>
+    <div class="form-section-title"><span>02</span><div><b>Содержание обращения</b><small>Опишите проблему или вопрос</small></div></div>
+    <label class="field"><span>Тема обращения</span><input name="subject" minlength="3" maxlength="180" placeholder="Кратко опишите проблему" required></label>
+    <label class="field"><span>Описание</span><textarea name="message" rows="6" minlength="10" maxlength="5000" placeholder="Подробно опишите ситуацию..." required></textarea></label>
+    <label class="field field-short"><span>Приоритет</span><select name="priority">{% for p in priorities %}<option value="{{ p }}" {% if p == 'Средний' %}selected{% endif %}>{{ p }}</option>{% endfor %}</select></label>
+    <div class="form-actions"><a class="button button-light" href="/">Отмена</a><button class="button button-primary" type="submit">Создать обращение <span>→</span></button></div>
+  </form>
+</section>
+{% endblock %}

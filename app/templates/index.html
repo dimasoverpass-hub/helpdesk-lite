@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Обращения · HelpDesk Lite{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div><div class="eyebrow">OVERVIEW</div><h1>Обращения</h1><p>Управляйте запросами пользователей в одном месте.</p></div>
+  <a class="button button-primary" href="/tickets/new"><span>＋</span> Новое обращение</a>
+</section>
+<section class="stats-grid">
+  <article class="stat-card"><div class="stat-top"><span>Всего обращений</span><span class="stat-icon purple">▤</span></div><div class="stat-number">{{ stats.total }}</div><div class="stat-note">За всё время</div></article>
+  <article class="stat-card"><div class="stat-top"><span>Новые</span><span class="stat-icon blue">✳</span></div><div class="stat-number">{{ stats.new }}</div><div class="stat-note">Ожидают обработки</div></article>
+  <article class="stat-card"><div class="stat-top"><span>В работе</span><span class="stat-icon orange">◷</span></div><div class="stat-number">{{ stats.progress }}</div><div class="stat-note">На рассмотрении</div></article>
+  <article class="stat-card"><div class="stat-top"><span>Решено</span><span class="stat-icon green">✓</span></div><div class="stat-number">{{ stats.resolved }}</div><div class="stat-note">Успешно закрыты</div></article>
+</section>
+<section class="panel tickets-panel">
+  <div class="panel-heading"><div><h2>Все обращения</h2><p>Список запросов пользователей</p></div><span class="count-pill">{{ tickets|length }} записей</span></div>
+  <form class="toolbar" method="get" action="/">
+    <label class="search-box"><span>⌕</span><input type="search" name="q" value="{{ q }}" placeholder="Поиск по имени, теме или email..."></label>
+    <select name="status" aria-label="Фильтр по статусу">
+      <option value="">Все статусы</option>
+      {% for item in statuses %}<option value="{{ item }}" {% if selected_status == item %}selected{% endif %}>{{ item }}</option>{% endfor %}
+    </select>
+    <button class="button button-light" type="submit">Применить</button>
+    {% if q or selected_status %}<a class="clear-link" href="/">Сбросить</a>{% endif %}
+  </form>
+  <div class="table-wrap">
+    <table><thead><tr><th>ОБРАЩЕНИЕ</th><th>ПОЛЬЗОВАТЕЛЬ</th><th>ПРИОРИТЕТ</th><th>СТАТУС</th><th>ДАТА</th><th></th></tr></thead>
+    <tbody>
+    {% for ticket in tickets %}
+      <tr>
+        <td><a class="ticket-title" href="/tickets/{{ ticket.id }}">{{ ticket.subject }}</a><span class="ticket-id">#{{ '%04d'|format(ticket.id) }}</span></td>
+        <td><div class="user-cell"><div class="mini-avatar">{{ ticket.name[:1] }}</div><div><b>{{ ticket.name }}</b><small>{{ ticket.email }}</small></div></div></td>
+        <td><span class="priority priority-{{ 'high' if ticket.priority == 'Высокий' else ('low' if ticket.priority == 'Низкий' else 'medium') }}"><i></i>{{ ticket.priority }}</span></td>
+        <td><span class="status status-{{ 'new' if ticket.status == 'Новое' else ('progress' if ticket.status == 'В работе' else 'resolved') }}">{{ ticket.status }}</span></td>
+        <td class="date-cell">{{ ticket.created_at.strftime('%d.%m.%Y') }}<small>{{ ticket.created_at.strftime('%H:%M') }}</small></td>
+        <td><a class="row-arrow" href="/tickets/{{ ticket.id }}">↗</a></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6"><div class="empty-state"><div>⌕</div><b>Ничего не найдено</b><span>Измените поисковый запрос или фильтр.</span></div></td></tr>
+    {% endfor %}
+    </tbody></table>
+  </div>
+  <div class="table-foot">Показано обращений: <b>{{ tickets|length }}</b></div>
+</section>
+{% endblock %}

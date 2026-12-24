@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Обращение #{{ ticket.id }} · HelpDesk Lite{% endblock %}
+{% block crumb %}Обращение #{{ '%04d'|format(ticket.id) }}{% endblock %}
+{% block content %}
+<section class="page-heading"><div><div class="eyebrow">TICKET DETAILS · #{{ '%04d'|format(ticket.id) }}</div><h1>{{ ticket.subject }}</h1><p>Создано {{ ticket.created_at.strftime('%d.%m.%Y в %H:%M') }}</p></div><a class="button button-light" href="/">← К списку</a></section>
+<div class="detail-grid">
+  <section class="panel detail-main">
+    <div class="detail-section-head"><div><span class="section-kicker">СОДЕРЖАНИЕ</span><h2>Описание обращения</h2></div><span class="status status-{{ 'new' if ticket.status == 'Новое' else ('progress' if ticket.status == 'В работе' else 'resolved') }}">{{ ticket.status }}</span></div>
+    <div class="message-box">{{ ticket.message }}</div>
+    <div class="detail-meta"><div><small>Номер обращения</small><b>#{{ '%04d'|format(ticket.id) }}</b></div><div><small>Дата создания</small><b>{{ ticket.created_at.strftime('%d.%m.%Y, %H:%M') }}</b></div></div>
+  </section>
+  <aside class="panel detail-side">
+    <div class="detail-section-head"><div><span class="section-kicker">УПРАВЛЕНИЕ</span><h2>Параметры</h2></div></div>
+    <div class="requester"><div class="large-avatar">{{ ticket.name[:1] }}</div><div><b>{{ ticket.name }}</b><a href="mailto:{{ ticket.email }}">{{ ticket.email }}</a></div></div>
+    <form method="post" action="/tickets/{{ ticket.id }}/update" class="update-form">
+      <label class="field"><span>Статус</span><select name="status">{% for s in statuses %}<option value="{{ s }}" {% if ticket.status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></label>
+      <label class="field"><span>Приоритет</span><select name="priority">{% for p in priorities %}<option value="{{ p }}" {% if ticket.priority == p %}selected{% endif %}>{{ p }}</option>{% endfor %}</select></label>
+      <button class="button button-primary full-button" type="submit">Сохранить изменения</button>
+    </form>
+  </aside>
+</div>
+{% endblock %}
