@@ -12,7 +12,8 @@ export default {
 const STATUSES = ["Новое", "В работе", "Решено"];
 const PRIORITIES = ["Низкий", "Средний", "Высокий"];
 const SESSION_DAYS = 7;
-const ITERATIONS = 310000;
+// Cloudflare Workers production PBKDF2 limit: 100,000 iterations.
+const ITERATIONS = 100000;
 
 function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), { status, headers: {
