@@ -1,0 +1,10 @@
+{
+  "name": "helpdesk-lite-cloudflare",
+  "private": true,
+  "scripts": {
+    "deploy": "wrangler d1 migrations apply helpdesk-db --remote && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

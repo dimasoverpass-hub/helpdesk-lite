@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "helpdesk-lite",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-25",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "helpdesk-db",
+      "database_id": "4ae83ea9-ce27-4006-ada3-81d31d814571",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
