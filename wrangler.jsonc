@@ -3,6 +3,7 @@
   "name": "helpdesk-lite",
   "main": "src/index.js",
   "compatibility_date": "2026-12-25",
+  "previews": {},
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
