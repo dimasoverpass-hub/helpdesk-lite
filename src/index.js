@@ -127,7 +127,7 @@ async function handleApi(request, env, url) {
     return json(ticket,201);
   }
 
-  if (path === "/api/stats" || path === "/api/tickets" || /^\/api\/tickets\/\d+$/.test(path) || path === "/api/users") {
+  if (path === "/api/stats" || path === "/api/tickets" || /^\/api\/tickets\/\d+$/.test(path) || path === "/api/users" || /^\/api\/tickets\/\d+\/messages$/.test(path)) {
     const user = await requireUser(request,env);
     if (!user) return json({error:"Требуется вход"},401);
 
