@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Отправьте обращение в службу поддержки HelpDesk Lite.">
+<title>Создать обращение — HelpDesk Lite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f7fb;--text:#182230;--muted:#8490a2;--line:#e9edf3;--primary:#635bdb;--shadow:0 12px 40px rgba(31,45,75,.07)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:14px 'DM Sans',sans-serif}.top{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1060px)/2))}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#20283a;font:800 17px Manrope}.mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#7770f3,#5048c7);display:grid;place-items:center;color:#fff}.top a.back{color:#7d8798;text-decoration:none;font-size:12px}.wrap{width:min(680px,calc(100% - 32px));margin:54px auto 40px}.eyebrow{font-size:10px;font-weight:700;letter-spacing:1.1px;color:#9695c9;margin-bottom:9px}h1{font:800 29px Manrope;letter-spacing:-.8px;margin:0} .intro{color:#8490a2;line-height:1.6;margin:9px 0 23px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:27px;box-shadow:var(--shadow)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:block;color:#596579;font-size:11px;font-weight:600;margin-bottom:16px}.field input,.field textarea,.field select{display:block;width:100%;margin-top:7px;border:1px solid #e5e9f0;border-radius:8px;padding:12px 13px;color:#273246;font:13px 'DM Sans';outline:none;background:#fff}.field input:focus,.field textarea:focus,.field select:focus{border-color:#9c97ef;box-shadow:0 0 0 3px #635bdb12}.field textarea{min-height:150px;resize:vertical;line-height:1.55}.field small{display:block;font-weight:400;color:#9aa3b1;margin-top:6px}.actions{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:4px}.hint{font-size:10px;color:#9aa3b1;line-height:1.5}.btn{height:43px;border:0;border-radius:8px;padding:0 18px;background:var(--primary);color:white;font:600 12px 'DM Sans';cursor:pointer;box-shadow:0 4px 10px #635bdb25}.btn:disabled{opacity:.6;cursor:wait}.notice{font-size:11px;color:#8994a5;line-height:1.6;margin-top:16px}.result{display:none;padding:22px;border-radius:10px;background:#effaf4;border:1px solid #d9f0e2;color:#267b52;line-height:1.6}.result strong{display:block;font:700 17px Manrope;margin-bottom:6px}.error{display:none;color:#c65353;font-size:12px;margin:0 0 13px}.hidden-field{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}footer{text-align:center;color:#aab2be;font-size:10px;padding:10px 0 25px}
+@media(max-width:600px){.top{height:60px;padding:0 16px}.wrap{margin:34px auto}.card{padding:19px}.grid{grid-template-columns:1fr;gap:0}h1{font-size:25px}.actions{align-items:flex-start;flex-direction:column}.btn{width:100%}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="/demo.html"><span class="mark">H</span><span>HelpDesk Lite</span></a><a class="back" href="/demo.html">← Демонстрация системы</a></header>
+<main class="wrap"><div class="eyebrow">СЛУЖБА ПОДДЕРЖКИ</div><h1>Создать обращение</h1><p class="intro">Опишите вопрос или проблему. Сотрудник поддержки рассмотрит обращение и свяжется с вами по указанной электронной почте.</p>
+<section class="card">
+<div id="formArea">
+<form id="ticketForm">
+<div class="grid">
+<label class="field">Ваше имя<input name="name" minlength="2" maxlength="100" autocomplete="name" placeholder="Например, Алексей Смирнов" required></label>
+<label class="field">Электронная почта<input name="email" type="email" maxlength="254" autocomplete="email" placeholder="name@example.com" required></label>
+</div>
+<label class="field">Тема обращения<input name="subject" minlength="3" maxlength="180" placeholder="Кратко опишите вопрос" required></label>
+<label class="field">Описание<textarea name="message" minlength="10" maxlength="5000" placeholder="Расскажите подробнее, что произошло и какая помощь нужна..." required></textarea><small>От 10 до 5000 символов. Не указывайте пароли и платёжные данные.</small></label>
+<label class="field">Приоритет<select name="priority"><option value="Средний">Обычный</option><option value="Низкий">Низкий</option><option value="Высокий">Высокий</option></select></label>
+<label class="hidden-field" aria-hidden="true">Не заполняйте это поле<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="error" id="error" role="alert"></p>
+<div class="actions"><span class="hint">Отправляя форму, вы соглашаетесь на обработку указанных данных для ответа на обращение.</span><button class="btn" id="submit" type="submit">Отправить обращение →</button></div>
+</form>
+</div>
+<div class="result" id="success" role="status"><strong>Обращение принято</strong><span id="successText"></span><p style="margin-top:12px;color:#4d8c6b">Сохраните номер обращения. Ответ поддержки будет доступен через указанный вами канал связи, если он подключён работодателем.</p><button class="btn" style="margin-top:18px" id="another" type="button">Создать ещё одно обращение</button></div>
+</section>
+<p class="notice">Поля с именем, email, темой и описанием обязательны. Не отправляйте конфиденциальную информацию, пароли или данные банковских карт.</p>
+<footer>HelpDesk Lite · система обработки обращений</footer></main>
+<script>
+const form=document.getElementById("ticketForm"),error=document.getElementById("error"),button=document.getElementById("submit");
+form.addEventListener("submit",async e=>{
+ e.preventDefault();error.style.display="none";button.disabled=true;button.textContent="Отправка…";
+ const payload=Object.fromEntries(new FormData(form));
+ try{
+  const response=await fetch("/api/tickets",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||"Не удалось отправить обращение. Попробуйте ещё раз.");
+  document.getElementById("successText").textContent=data.id?"Номер вашего обращения: #"+String(data.id).padStart(4,"0")+".":"Спасибо. Форма отправлена.";
+  document.getElementById("formArea").style.display="none";document.getElementById("success").style.display="block";
+ }catch(err){error.textContent=err.message;error.style.display="block";}
+ finally{button.disabled=false;button.textContent="Отправить обращение →";}
+});
+document.getElementById("another").onclick=()=>{form.reset();document.getElementById("success").style.display="none";document.getElementById("formArea").style.display="block";};
+</script>
+</body></html>
