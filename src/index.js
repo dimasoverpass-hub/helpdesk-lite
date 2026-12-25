@@ -116,6 +116,8 @@ async function handleApi(request, env, url) {
 
   if (request.method === "POST" && path === "/api/tickets") {
     const body = await request.json().catch(()=>null);
+    // Quietly discard automated submissions that fill the hidden honeypot field.
+    if (body && typeof body.website === "string" && body.website.trim()) return json({ok:true},201);
     if (!body || typeof body.name!=="string" || body.name.trim().length<2 || body.name.length>100 ||
         !validEmail(body.email) || typeof body.subject!=="string" || body.subject.trim().length<3 ||
         body.subject.length>180 || typeof body.message!=="string" || body.message.trim().length<10 ||
