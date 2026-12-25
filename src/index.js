@@ -19,11 +19,11 @@ function json(data, status = 200, headers = {}) {
     "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...headers
   }});
 }
-function validEmail(v) { return typeof v === "string" && /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v); }
+function validEmail(v) { return typeof v === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
 function bytesToHex(bytes) { return [...new Uint8Array(bytes)].map(x => x.toString(16).padStart(2,"0")).join(""); }
 function randomToken() {
   const b = crypto.getRandomValues(new Uint8Array(32));
-  return btoa(String.fromCharCode(...b)).replace(/\\+/g,"-").replace(/\\//g,"_").replace(/=+$/,"");
+  return btoa(String.fromCharCode(...b)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 }
 async function sha256(value) { return bytesToHex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value))); }
 async function passwordHash(password, saltHex) {
@@ -126,7 +126,7 @@ async function handleApi(request, env, url) {
     return json(ticket,201);
   }
 
-  if (path === "/api/stats" || path === "/api/tickets" || /^\\/api\\/tickets\\/\\d+$/.test(path) || path === "/api/users") {
+  if (path === "/api/stats" || path === "/api/tickets" || /^\/api\/tickets\/\d+$/.test(path) || path === "/api/users") {
     const user = await requireUser(request,env);
     if (!user) return json({error:"Требуется вход"},401);
 
@@ -148,12 +148,12 @@ async function handleApi(request, env, url) {
       const result=await env.DB.prepare(sql).bind(...values).all();
       return json(result.results||[]);
     }
-    if (request.method==="GET" && /^\\/api\\/tickets\\/\\d+$/.test(path)) {
+    if (request.method==="GET" && /^\/api\/tickets\/\d+$/.test(path)) {
       const id=Number(path.split("/").pop());
       const ticket=await env.DB.prepare("SELECT * FROM tickets WHERE id=?").bind(id).first();
       return ticket?json(ticket):json({error:"Обращение не найдено"},404);
     }
-    if (request.method==="PATCH" && /^\\/api\\/tickets\\/\\d+$/.test(path)) {
+    if (request.method==="PATCH" && /^\/api\/tickets\/\d+$/.test(path)) {
       if (!["admin","operator"].includes(user.role)) return json({error:"Недостаточно прав"},403);
       const id=Number(path.split("/").pop()),body=await request.json().catch(()=>null);
       if(!body||!STATUSES.includes(body.status)||!PRIORITIES.includes(body.priority))return json({error:"Некорректные статус или приоритет"},400);
