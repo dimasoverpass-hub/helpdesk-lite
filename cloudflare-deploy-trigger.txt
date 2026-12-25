@@ -1,0 +1,1 @@
+Cloudflare Git integration trigger. Application source is in src/index.js and public/index.html; D1 schema is in migrations/0001_init.sql.
