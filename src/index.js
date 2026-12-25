@@ -131,6 +131,29 @@ async function handleApi(request, env, url) {
     const user = await requireUser(request,env);
     if (!user) return json({error:"Требуется вход"},401);
 
+    if (request.method==="GET" && /^\/api\/tickets\/\d+\/messages$/.test(path)) {
+      const ticketId=Number(path.split("/")[3]);
+      const exists=await env.DB.prepare("SELECT id FROM tickets WHERE id=?").bind(ticketId).first();
+      if(!exists)return json({error:"Обращение не найдено"},404);
+      const result=await env.DB.prepare(`SELECT id,ticket_id,author_name,author_role,body,created_at
+        FROM ticket_messages WHERE ticket_id=? ORDER BY created_at ASC,id ASC`).bind(ticketId).all();
+      return json(result.results||[]);
+    }
+    if (request.method==="POST" && /^\/api\/tickets\/\d+\/messages$/.test(path)) {
+      if(!["admin","operator"].includes(user.role))return json({error:"Недостаточно прав"},403);
+      const ticketId=Number(path.split("/")[3]),body=await request.json().catch(()=>null);
+      if(!body||typeof body.body!=="string"||!body.body.trim()||body.body.trim().length>5000)
+        return json({error:"Введите ответ (до 5000 символов)"},400);
+      const exists=await env.DB.prepare("SELECT id FROM tickets WHERE id=?").bind(ticketId).first();
+      if(!exists)return json({error:"Обращение не найдено"},404);
+      const createdAt=new Date().toISOString();
+      const result=await env.DB.prepare(`INSERT INTO ticket_messages
+        (ticket_id,author_user_id,author_name,author_role,body,created_at) VALUES (?,?,?,?,?,?)`)
+        .bind(ticketId,user.id,user.name,user.role,body.body.trim(),createdAt).run();
+      await env.DB.prepare("UPDATE tickets SET status='В работе' WHERE id=? AND status='Новое'").bind(ticketId).run();
+      return json({id:result.meta.last_row_id,ticket_id:ticketId,author_name:user.name,author_role:user.role,body:body.body.trim(),created_at:createdAt},201);
+    }
+
     if (request.method==="GET" && path==="/api/stats") {
       const row=await env.DB.prepare(`SELECT COUNT(*) AS total,
         SUM(CASE WHEN status='Новое' THEN 1 ELSE 0 END) AS new,
